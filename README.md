@@ -1,5 +1,7 @@
 # Mupen64Plus-QtQML
 
+[![Build macOS (Apple Silicon)](https://github.com/duleell/Mupen64Plus-QtQML4AppleSilicon/actions/workflows/build-macos.yml/badge.svg)](https://github.com/duleell/Mupen64Plus-QtQML4AppleSilicon/actions/workflows/build-macos.yml)
+
 A Qt QML launcher. This was adapted from [Mupen64Plus-Qt](https://github.com/dh4/mupen64plus-qt) to work with [Mupen64Plus](https://mupen64plus.org/).
 
 **This project is developed for Apple Silicon Macs (arm64 macOS).** It is a Qt 6 QML rewrite of
@@ -120,3 +122,24 @@ out of the box. They are third-party components, not part of this project's own 
 
 Remove that folder if you prefer to supply your own mupen64plus build; the launcher only expects
 it at `appMupen64PlusQtQML.app/Contents/Resources/mupen64plus-bundle/`.
+
+
+
+## License
+
+This project is licensed under the BSD 3-Clause License - see [LICENSE](LICENSE).
+It is based on [Mupen64Plus-Qt](https://github.com/dh4/mupen64plus-qt) (Copyright (c) 2013, Dan Hasting).
+
+The prebuilt binaries in `resources/mupen64plus-bundle` are third-party components and keep their own
+licenses (Mupen64Plus is GPL-2.0-or-later, SDL2 is zlib, MoltenVK is Apache-2.0) - see
+"Bundled third-party binaries" above.
+
+## Building
+
+```bash
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+GitHub Actions builds `appMupen64PlusQtQML.app` on every push (macOS arm64 runner) and uploads it as
+an artifact.

@@ -1,0 +1,47 @@
+name: Build macOS (Apple Silicon)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    # macos-15 is the arm64 (Apple Silicon) GitHub-hosted runner
+    runs-on: macos-15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.11.1'
+          host: 'mac'
+          target: 'desktop'
+          arch: 'clang_64'
+          modules: 'qt5compat'
+          cache: true
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Bundle Qt frameworks
+        run: |
+          macdeployqt build/appMupen64PlusQtQML.app -qmldir=qml -always-overwrite
+
+      - name: Package
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/appMupen64PlusQtQML.app appMupen64PlusQtQML-macos-arm64.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: appMupen64PlusQtQML-macos-arm64
+          path: appMupen64PlusQtQML-macos-arm64.zip
+          if-no-files-found: error
