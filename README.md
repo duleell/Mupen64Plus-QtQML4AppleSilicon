@@ -2,6 +2,12 @@
 
 A Qt QML launcher. This was adapted from [Mupen64Plus-Qt](https://github.com/dh4/mupen64plus-qt) to work with [Mupen64Plus](https://mupen64plus.org/).
 
+**This project is developed for Apple Silicon Macs (arm64 macOS).** It is a Qt 6 QML rewrite of
+Mupen64Plus-Qt with native Apple Silicon support, and ships prebuilt arm64 Mupen64Plus cores and
+plugins in `resources/mupen64plus-bundle` so it runs out of the box.
+
+Requirements: macOS on Apple Silicon, Qt 6.8 or newer (developed against Qt 6.11.1).
+
 ![Mupen64Plus-QtQML](resources/demos/main.png)
 
 
