@@ -1,0 +1,116 @@
+# Mupen64Plus-QtQML
+
+A Qt QML launcher. This was adapted from [Mupen64Plus-Qt](https://github.com/dh4/mupen64plus-qt) to work with [Mupen64Plus](https://mupen64plus.org/).
+
+![Mupen64Plus-QtQML](resources/demos/main.png)
+
+
+## First Launch and Setup
+
+### Mupen64Plus-QtQML Settings page
+
+The settings page covers the whole window and slides in/out with a spring animation.
+`Cancel` / `OK` live in the title bar; keyboard `Esc` cancels, `Enter` confirms.
+`Cancel` rolls back everything (including input bindings).
+
+![SettingsPage](resources/demos/settings-page.png)
+
+#### ROM Collection
+
+You can specify ROM directories under Settings->General Settings->ROM Directory.
+Mupen64Plus-QtQML searches for any `.z64`, `.v64` or `.n64` files within those directories
+**and subdirectories**, and automatically refreshes your ROM list.
+
+Hover a cover to see the ROM's **region** and **serial** (e.g. `USA NBKE`).
+
+For localized (Chinese) ROMs, click the name bar at the bottom of a cover to switch the title
+between Chinese and English; click again to switch back.
+
+#### Game Covers
+
+Cover images are downloaded from [libretro-thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64)
+through jsDelivr (with a fallback mirror), and cached here:
+
+```
+~/Library/Caches/Mupen64PlusQt/Mupen64PlusQtQML/covers/<serial>.png
+```
+
+The lookup tries the No-Intro DAT name first, then variations with non-region tags removed
+(`(En,Fr,De)`, `(GameCube)`, `(Rev 1)`, `(Beta)`, ...), other region names, and finally the
+official name looked up by the game code.
+
+#### Manually Updating Game Cover
+
+Right click a game cover to pick a local cover image, or to override the Controller Pak for that game.
+
+#### Controller Pak / Rumble Pak
+
+Each player can use `None` / `Memory Pak` / `Rumble Pak` (Settings -> Input Settings).
+The default is `Rumble Pak`. Some third-party games (e.g. *Bug's Life*) need a **Memory Pak**
+to save; right click that game and choose `Controller Pak: Memory Pak (存档)`.
+Since N64 has only one expansion slot per controller, in-game rumble is unavailable while a
+Memory Pak is inserted - use mupen64plus save states (`F5` save / `F7` load) if you want both.
+
+### Input Settings
+
+Up to **4 players**, each with its own device and bindings:
+
+- `Keyboard` (shows the keyboard diagram), `Wired Gamepad` or `Bluetooth Gamepad` (shows the N64 controller).
+- Connected gamepads are listed through SDL; click `Refresh` to re-enumerate.
+- Click a binding field, then press a key / gamepad button / move a stick to assign it. `Esc` cancels.
+- Default gamepad bindings are derived from the controller's real SDL mapping.
+- `Test Rumble` vibrates the selected pad.
+- Bindings, device and Controller Pak are saved per player; generated into
+  `[Input-SDL-Control1..4]` of `mupen64plus.cfg` when a game starts.
+
+![Input Settings](resources/demos/input-settings.png)
+
+
+## Mupen64Plus Working Directory
+
+The generated configuration file can be found here:
+
+```
+~/Library/Application Support/Mupen64PlusQt/Mupen64PlusQtQML/mupen64plus/mupen64plus.cfg
+```
+
+It is regenerated from the bundled template on every game launch, replacing the input
+sections `[Input-SDL-Control1..4]` (other sections are kept).
+
+Save files and screenshots are written by mupen64plus relative to the working directory,
+which is set to the ROM's directory.
+
+### Runtime parameters of the Mupen64Plus core
+
+#### On Screen Display
+
+--noosd/--osd
+
+#### Fullscreen Mod
+
+--fullscreen/--windowed
+
+#### Plugins
+
+--gfx/--audio/--input/--rsp
+
+
+## DEMO
+
+![DEMO](resources/demos/demo.png)
+
+
+## Bundled third-party binaries
+
+`resources/mupen64plus-bundle` contains prebuilt macOS (Apple Silicon) binaries so the app runs
+out of the box. They are third-party components, not part of this project's own code:
+
+| Component | Used for | License / source |
+|---|---|---|
+| Mupen64Plus 2.6.0 core + plugins (GLideN64, parallel, Rice, audio-sdl, input-sdl, rsp-hle, rsp-cxd4, rsp-parallel) | emulator core and plugins | GPL-2.0-or-later - https://github.com/mupen64plus |
+| SDL2 | used by audio/input plugins | zlib - https://www.libsdl.org |
+| MoltenVK / Vulkan loader | Vulkan rendering on macOS | Apache-2.0 - https://github.com/KhronosGroup/MoltenVK |
+| `m64p_test_rom.v64` | mupen64plus test ROM (replaceable demo) | from mupen64plus |
+
+Remove that folder if you prefer to supply your own mupen64plus build; the launcher only expects
+it at `appMupen64PlusQtQML.app/Contents/Resources/mupen64plus-bundle/`.
